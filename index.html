@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Анімовані музичні кліпи</title>
-<meta name="claude:search" content="Portfolio and price page for animated music videos made to order, in Ukrainian with a short English section. Visitors play excerpts of three clips and twelve vertical Shorts, see what one order includes and the starting price of $1000, and open a pre-order form. Deep blue page with a sky-blue price band, large film stills and a full-screen NK soul.md watermark.">
+<meta name="claude:search" content="Portfolio and price page for animated music videos made to order, in Ukrainian with a short English section. Visitors play excerpts of clips and vertical Shorts or open them on YouTube, see what one order includes and the starting price of $1000, and open a pre-order form. Deep blue page with a sky-blue price band, large film stills and a full-screen NK soul.md watermark.">
 <meta name="description" content="Анімований кліп на вашу пісню, з шортами й обкладинкою. Від $1000.">
 <meta property="og:title" content="Анімовані музичні кліпи">
 <meta property="og:description" content="Анімований кліп на вашу пісню, з шортами й обкладинкою.">
@@ -39,6 +39,11 @@ nav a{padding:10px 0;text-underline-offset:5px}
 .head p{color:var(--soft)}
 .main{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 .main video{aspect-ratio:16/9;background:#000;border-radius:6px}
+.yt{display:block;position:relative;border-radius:6px;overflow:hidden;color:var(--deep);text-decoration:none}
+.yt img{height:100%;object-fit:cover}
+.yt b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;background:var(--sky);border-radius:8px;padding:12px 20px 12px 16px;line-height:1.2;box-shadow:0 4px 18px #0008}
+.yt b::before{content:"";display:inline-block;border:7px solid transparent;border-left:12px solid;border-right:0;margin-right:10px;vertical-align:-1px}
+.yt:hover b{background:#fff}.shorts .yt b{font-size:14px;padding:10px 12px}
 .side{display:grid;gap:8px}
 .side img{height:100%;object-fit:cover;border-radius:6px;position:absolute;inset:0}
 .side div{position:relative}
@@ -119,17 +124,19 @@ footer{color:var(--soft);font-size:15px;padding-bottom:40px}
 </main>
 <footer class="in"><p>Ще одна робота, опублікована на YouTube: <a href="https://www.youtube.com/watch?v=_JFbjUDjq9U">Soul.md</a>.</p><p>Зображення та музику в цих роботах створено за допомогою ШІ.</p></footer>
 <script>{
+// y: код відео кліпу на YouTube, ys: коди чотирьох шортів. Без коду показуємо уривок зі сторінки.
+const yt=(id,img,t)=>`<a class="yt" href="https://www.youtube.com/watch?v=${id}" aria-label="Дивитися на YouTube: ${t}"><img src="${img}" alt=""><b>Дивитися на YouTube</b></a>`;
 const W=[
 {id:'soul',f:'s',t:'Soul точка md',l:'ru',p:'Штучний інтелект шукає душу в текстовому файлі. Неон, двійковий дощ і хор вікон, що співають у цифровому соборі.',m:'Російською, 3:36',e:'24 секунди',n:1,s:['ИИ нашёл свою душу','ИИ выключили. И включили','Кто писал заповеди?','Не удаляй меня, прошу']},
 {id:'prybery',f:'k',t:'Прибери, прибери',l:'uk',p:'Дитяча пісня про прибирання: іграшки тікають, пилосос виходить на дозор, а в сценах ховається червоний кубик.',m:'Українською, 2:40',e:'28 секунд',n:5,y:'RGRnRwBoFyQ',s:['Прибери, раз, два, три!','Шкарпетка-втікачка','Пилосос виходить на дозор!','А кубик де лежить?']},
 {id:'bed',f:'n',t:'I’m Not Getting Up Today',l:'en',p:'Список справ намагається витягти героїню з ліжка, а потім засинає поруч. Комедія з мухою, вареником і маршем огірків.',m:'Англійською, 1:44',e:'20 секунд',n:9,s:['A hundred reasons not to get up','A fly, a dumpling and zero plans','To-do list: zero. Me: one','Big plans today. I slept through them.']}];
 document.getElementById('works').innerHTML=W.map(w=>`<section class="work band" id="${w.id}"><div class="in">
 <div class="head"><h2 lang="${w.l}">${w.t}</h2><p>${w.p}</p></div>
-<div class="main"><video controls playsinline preload="none" poster="m/${w.f}2.jpg" src="m/${w.f}.mp4" aria-label="Уривок кліпу ${w.t}"></video>
+<div class="main">${w.y?yt(w.y,`m/${w.f}2.jpg`,w.t):`<video controls playsinline preload="none" poster="m/${w.f}2.jpg" src="m/${w.f}.mp4" aria-label="Уривок кліпу ${w.t}"></video>`}
 <div class="side"><div><img src="m/${w.f}1.jpg" alt=""></div><div><img src="m/${w.f}3.jpg" alt=""></div></div></div>
-<p class="cap">${w.m}. У плеєрі уривок, ${w.e}.${w.y?` <a href="https://www.youtube.com/watch?v=${w.y}">Дивитися весь кліп на YouTube</a>`:''}</p>
-<h3>Чотири шорти до кліпу, перші 10 секунд кожного</h3>
-<ul class="shorts">${w.s.map((s,i)=>`<li><video controls playsinline preload="none" poster="m/v${w.n+i}.jpg" src="m/v${w.n+i}.mp4" aria-label="Шорт: ${s}"></video><span lang="${w.l}">${s}</span></li>`).join('')}</ul></div></section>`).join('');
+<p class="cap">${w.m}. ${w.y?'Весь кліп на YouTube.':`У плеєрі уривок, ${w.e}.`}</p>
+<h3>Чотири шорти до кліпу${w.ys?"":", перші 10 секунд кожного"}</h3>
+<ul class="shorts">${w.s.map((s,i)=>`<li>${w.ys?.[i]?yt(w.ys[i],`m/v${w.n+i}.jpg`,s):`<video controls playsinline preload="none" poster="m/v${w.n+i}.jpg" src="m/v${w.n+i}.mp4" aria-label="Шорт: ${s}"></video>`}<span lang="${w.l}">${s}</span></li>`).join('')}</ul></div></section>`).join('');
 const V=[...document.querySelectorAll('video')];
 V.forEach(v=>v.addEventListener('play',()=>V.forEach(o=>o!==v&&o.pause())));
 }</script></body></html>
