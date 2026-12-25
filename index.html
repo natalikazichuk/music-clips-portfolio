@@ -41,9 +41,9 @@ nav a{padding:10px 0;text-underline-offset:5px}
 .main video{aspect-ratio:16/9;background:#000;border-radius:6px}
 .yt{display:block;position:relative;border-radius:6px;overflow:hidden;color:var(--deep);text-decoration:none}
 .yt img{height:100%;object-fit:cover}
-.yt b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;background:var(--sky);border-radius:8px;padding:12px 20px 12px 16px;line-height:1.2;box-shadow:0 4px 18px #0008}
-.yt b::before{content:"";display:inline-block;border:7px solid transparent;border-left:12px solid;border-right:0;margin-right:10px;vertical-align:-1px}
-.yt:hover b{background:#fff}.shorts .yt b{font-size:14px;padding:10px 12px}
+.yt svg{position:absolute;left:50%;top:50%;width:clamp(76px,17%,110px);aspect-ratio:68/48;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 10px #0009);transition:transform .2s}
+.shorts .yt svg{width:68px}.yt:hover svg{transform:translate(-50%,-50%) scale(1.12)}
+.chan{display:inline-flex;align-items:center;gap:10px}.chan svg{width:40px;height:28px;flex:none}
 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px;margin:0;padding:0;list-style:none}
 .sub{margin-top:36px}.shorts .yt{aspect-ratio:9/16;z-index:2}
 .more .yt{aspect-ratio:16/9;z-index:2}.more h3{margin:14px 0 4px}.more p{color:var(--soft)}
@@ -79,9 +79,9 @@ footer{color:var(--soft);font-size:15px;padding-bottom:40px}
 .shorts,.steps{grid-template-columns:1fr 1fr}.more{grid-template-columns:1fr}
 .trip{height:42vh}}
 @media(max-width:460px){nav svg{width:46px;height:46px}nav{gap:4px 16px;font-size:16px}.steps{grid-template-columns:1fr}dl div{grid-template-columns:1fr}.trip{grid-template-columns:1fr;height:54vh}.trip a:nth-child(2) img{object-position:50% 30%}.trip a:nth-child(3) img{object-position:50% 40%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trip img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trip img,.yt svg{transition:none}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nk" viewBox="0 0 150 150"><rect x="8" y="8" width="134" height="134" rx="17" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><circle cx="23" cy="20" r="4"/><circle cx="35" cy="20" r="4"/><circle cx="47" cy="20" r="4"/><g text-anchor="middle" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-weight="800"><text x="75" y="91" font-size="62">NK</text><text x="75" y="124" font-size="23">soul.md</text></g></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nk" viewBox="0 0 150 150"><rect x="8" y="8" width="134" height="134" rx="17" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><circle cx="23" cy="20" r="4"/><circle cx="35" cy="20" r="4"/><circle cx="47" cy="20" r="4"/><g text-anchor="middle" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-weight="800"><text x="75" y="91" font-size="62">NK</text><text x="75" y="124" font-size="23">soul.md</text></g></g></symbol><symbol id="ytb" viewBox="0 0 68 48"><path fill="#f03" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.200 0 34 0 34 0S12.800 0 7.500 1.700a8.500 8.500 0 0 0-6 6C0 13 0 24 0 24s0 11 1.500 16.300a8.500 8.500 0 0 0 6 6C12.800 48 34 48 34 48s21.200 0 26.500-1.700a8.500 8.500 0 0 0 6-6C68 35 68 24 68 24s0-11-1.500-16.300z"/><path fill="#fff" d="M27 34.300 45 24 27 13.700z"/></symbol></svg>
 <svg class="wm" aria-hidden="true"><use href="#nk"/></svg>
 <header>
 <nav class="in"><svg role="img" aria-label="NK soul.md"><use href="#nk"/></svg><a href="#works">Роботи</a><a href="#price">Ціна</a><a href="#contact">Замовити</a><a href="#english" lang="en">English</a></nav>
@@ -95,7 +95,7 @@ footer{color:var(--soft);font-size:15px;padding-bottom:40px}
 </header>
 <main>
 <div id="works"></div>
-<section class="band work"><div class="in"><div class="head"><h2>Ще на каналі</h2><p><a href="https://www.youtube.com/@NataliKazichuk">Усі відео на YouTube</a></p></div><ul class="more" id="more"></ul><h3 class="sub">Шорти до «Soul.md»</h3><ul class="shorts" id="esh"></ul></div></section>
+<section class="band work"><div class="in"><div class="head"><h2>Ще на каналі</h2><p><a class="chan" href="https://www.youtube.com/@NataliKazichuk"><svg aria-hidden="true"><use href="#ytb"/></svg>Усі відео на YouTube</a></p></div><ul class="more" id="more"></ul><h3 class="sub">Шорти до «Soul.md»</h3><ul class="shorts" id="esh"></ul></div></section>
 <div id="price" class="price band"><div class="in pg">
 <div><h2>Один кліп із повним набором</h2><p class="sum">від $1000</p><p>Ціна за одну пісню. До неї входить усе зі списку.</p><p style="margin-top:20px"><a href="#contact"><b>Залишити попереднє замовлення</b></a></p></div>
 <dl>
@@ -129,7 +129,7 @@ footer{color:var(--soft);font-size:15px;padding-bottom:40px}
 <footer class="in"><p>Зображення та музику в цих роботах створено за допомогою ШІ.</p></footer>
 <script>{
 // y: код відео кліпу на YouTube, ys: коди чотирьох шортів. Без коду показуємо уривок зі сторінки.
-const yt=(id,img,t,s)=>`<a class="yt" href="https://www.youtube.com/${s?"shorts/":"watch?v="}${id}" aria-label="Дивитися на YouTube: ${t}"><img src="${img}" alt=""><b>${s?"YouTube":"Дивитися на YouTube"}</b></a>`;
+const yt=(id,img,t,s)=>`<a class="yt" href="https://www.youtube.com/${s?"shorts/":"watch?v="}${id}" aria-label="Дивитися на YouTube: ${t}"><img src="${img}" alt=""><svg aria-hidden="true"><use href="#ytb"/></svg></a>`;
 const W=[
 {id:'soul',f:'s',t:'Soul точка md',l:'ru',p:'Штучний інтелект шукає душу в текстовому файлі. Неон, двійковий дощ і хор вікон, що співають у цифровому соборі.',m:'Російською, 3:36',e:'24 секунди',n:1,y:'MMM3VW4ywrA',ys:['','1ss1RGIGwRQ','',''],s:['ИИ нашёл свою душу','ИИ выключили. И включили','Кто писал заповеди?','Не удаляй меня, прошу']},
 {id:'prybery',f:'k',t:'Прибери, прибери',l:'uk',p:'Дитяча пісня про прибирання: іграшки тікають, пилосос виходить на дозор, а в сценах ховається червоний кубик.',m:'Українською, 2:40',e:'28 секунд',n:5,y:'RGRnRwBoFyQ',s:['Прибери, раз, два, три!','Шкарпетка-втікачка','Пилосос виходить на дозор!','А кубик де лежить?']},
