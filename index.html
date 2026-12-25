@@ -121,13 +121,13 @@ footer{color:var(--soft);font-size:15px;padding-bottom:40px}
 <script>{
 const W=[
 {id:'soul',f:'s',t:'Soul точка md',l:'ru',p:'Штучний інтелект шукає душу в текстовому файлі. Неон, двійковий дощ і хор вікон, що співають у цифровому соборі.',m:'Російською, 3:36',e:'24 секунди',n:1,s:['ИИ нашёл свою душу','ИИ выключили. И включили','Кто писал заповеди?','Не удаляй меня, прошу']},
-{id:'prybery',f:'k',t:'Прибери, прибери',l:'uk',p:'Дитяча пісня про прибирання: іграшки тікають, пилосос виходить на дозор, а в сценах ховається червоний кубик.',m:'Українською, 2:40',e:'28 секунд',n:5,s:['Прибери, раз, два, три!','Шкарпетка-втікачка','Пилосос виходить на дозор!','А кубик де лежить?']},
+{id:'prybery',f:'k',t:'Прибери, прибери',l:'uk',p:'Дитяча пісня про прибирання: іграшки тікають, пилосос виходить на дозор, а в сценах ховається червоний кубик.',m:'Українською, 2:40',e:'28 секунд',n:5,y:'RGRnRwBoFyQ',s:['Прибери, раз, два, три!','Шкарпетка-втікачка','Пилосос виходить на дозор!','А кубик де лежить?']},
 {id:'bed',f:'n',t:'I’m Not Getting Up Today',l:'en',p:'Список справ намагається витягти героїню з ліжка, а потім засинає поруч. Комедія з мухою, вареником і маршем огірків.',m:'Англійською, 1:44',e:'20 секунд',n:9,s:['A hundred reasons not to get up','A fly, a dumpling and zero plans','To-do list: zero. Me: one','Big plans today. I slept through them.']}];
 document.getElementById('works').innerHTML=W.map(w=>`<section class="work band" id="${w.id}"><div class="in">
 <div class="head"><h2 lang="${w.l}">${w.t}</h2><p>${w.p}</p></div>
 <div class="main"><video controls playsinline preload="none" poster="m/${w.f}2.jpg" src="m/${w.f}.mp4" aria-label="Уривок кліпу ${w.t}"></video>
 <div class="side"><div><img src="m/${w.f}1.jpg" alt=""></div><div><img src="m/${w.f}3.jpg" alt=""></div></div></div>
-<p class="cap">${w.m}. У плеєрі уривок, ${w.e}.</p>
+<p class="cap">${w.m}. У плеєрі уривок, ${w.e}.${w.y?` <a href="https://www.youtube.com/watch?v=${w.y}">Дивитися весь кліп на YouTube</a>`:''}</p>
 <h3>Чотири шорти до кліпу, перші 10 секунд кожного</h3>
 <ul class="shorts">${w.s.map((s,i)=>`<li><video controls playsinline preload="none" poster="m/v${w.n+i}.jpg" src="m/v${w.n+i}.mp4" aria-label="Шорт: ${s}"></video><span lang="${w.l}">${s}</span></li>`).join('')}</ul></div></section>`).join('');
 const V=[...document.querySelectorAll('video')];
