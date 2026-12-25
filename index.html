@@ -214,9 +214,9 @@ const tr=s=>{const k=s.trim();if(EN[k])return s.replace(k,()=>EN[k]);for(const p
 const T=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(tw.nextNode()){const n=tw.currentNode,p=n.parentElement;if(n.data.trim()&&!p.closest('script,style,svg,#lang'))T.push({uk:n.data,set:v=>n.data=v,el:p.lang&&tr(n.data)!==n.data?p:null,l:p.lang})}
 for(const a of ['alt','aria-label'])document.querySelectorAll(`[${a}]`).forEach(e=>{const uk=e.getAttribute(a);if(uk)T.push({uk,set:v=>e.setAttribute(a,v)})});
-const btn=document.getElementById('lang'),title=document.title;
+const btn=document.getElementById('lang'),title=document.title,md=document.querySelector('meta[name=description]'),mdUk=md.content,mdEn='An animated video for your song, with Shorts and a thumbnail. From $1000.';
 const show=en=>{T.forEach(t=>{t.set(en?tr(t.uk):t.uk);if(t.el)t.el.lang=en?'en':t.l});
-document.documentElement.lang=en?'en':'uk';document.title=en?tr(title):title;btn.textContent=en?'Українська':'English';btn.lang=en?'uk':'en'};
+document.documentElement.lang=en?'en':'uk';document.title=en?tr(title):title;md.content=en?mdEn:mdUk;btn.textContent=en?'Українська':'English';btn.lang=en?'uk':'en'};
 let en=new URLSearchParams(location.search).get('lang');
 if(!en)try{en=localStorage.getItem('lang')}catch{}
 en=en==='en';show(en);
